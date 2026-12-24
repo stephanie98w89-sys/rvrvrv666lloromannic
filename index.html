@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 年度總結</title>
+
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- 載入 Google Fonts：Noto Serif TC（標題）與 Noto Sans TC（內文） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#0b132b',
+            midnightLight: '#131f42',
+            parchment: '#f7f3e8',
+            parchmentSoft: '#ece5d5',
+            gold: '#c5a059',
+            goldLight: '#dfd0a8',
+            ink: '#1c2541',
+            inkMuted: '#4c5670',
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0b132b;
+      color: #f7f3e8;
+      font-family: 'Noto Sans TC', sans-serif;
+      background-image:
+        radial-gradient(rgba(197, 160, 89, 0.16) 1px, transparent 1px),
+        radial-gradient(rgba(247, 243, 232, 0.08) 1px, transparent 1px);
+      background-size: 56px 56px, 96px 96px;
+      background-position: 0 0, 28px 42px;
+    }
+
+    .parchment-card {
+      background-color: #f7f3e8;
+      color: #1c2541;
+      border: 1px solid rgba(197, 160, 89, 0.78);
+      box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.55);
+      position: relative;
+    }
+
+    .parchment-card::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(197, 160, 89, 0.32);
+      border-radius: 0.375rem;
+      pointer-events: none;
+    }
+
+    .memory-card {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .memory-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .memory-card.is-flipped .memory-card-inner,
+    .memory-card.is-matched .memory-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .memory-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 0.5rem;
+    }
+
+    .memory-back {
+      background-color: #131f42;
+      border: 1px solid rgba(197, 160, 89, 0.8);
+      box-shadow: inset 0 0 0 5px rgba(197, 160, 89, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s ease;
+    }
+
+    .memory-card:not(.is-flipped):not(.is-matched):hover .memory-back {
+      border-color: #dfd0a8;
+    }
+
+    .memory-front {
+      background-color: #f7f3e8;
+      color: #1c2541;
+      border: 1px solid #c5a059;
+      box-shadow: inset 0 0 0 4px rgba(197, 160, 89, 0.25);
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem;
+    }
+
+    .memory-card.is-matched .memory-front {
+      box-shadow: 0 0 18px rgba(197, 160, 89, 0.45), inset 0 0 0 4px rgba(197, 160, 89, 0.45);
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 1.1s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .star-btn {
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+    .star-btn:hover {
+      transform: scale(1.15);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .focus-flip-wrapper {
+      perspective: 1200px;
+    }
+    .focus-flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .focus-flip-wrapper.is-flipped .focus-flip-inner {
+      transform: rotateY(180deg);
+    }
+    .focus-flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 0.75rem;
+    }
+    .focus-flip-back {
+      transform: rotateY(180deg);
+    }
+
+    .accordion-chevron {
+      transition: transform 0.25s ease;
+    }
+    .accordion-btn[aria-expanded="true"] .accordion-chevron {
+      transform: rotate(90deg);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-parchment min-h-screen flex flex-col">
+
+  <!-- ==================== 密碼鎖遮罩 ==================== -->
+  <div id="password-gate" class="fixed inset-0 z-50 bg-midnight flex items-center justify-center p-5">
+    <div class="parchment-card rounded-xl p-8 max-w-sm w-full text-center space-y-5">
+      <p class="text-gold text-xs tracking-[0.25em]">✦ SECRET ARCHIVE</p>
+      <h1 class="font-serif text-2xl font-semibold text-ink">2026 年度總結</h1>
+      <p class="text-xs text-inkMuted leading-relaxed">請輸入通關密語以開啟這本魔法書</p>
+      <input
+        id="password-input"
+        type="text"
+        placeholder="輸入密碼..."
+        class="w-full px-4 py-2.5 rounded-lg border border-gold/70 bg-white/90 text-ink text-center text-sm focus:outline-none focus:border-gold"
+      />
+      <button
+        type="button"
+        id="password-submit"
+        class="w-full py-2.5 rounded-full bg-gold text-midnight font-medium text-sm hover:bg-goldLight transition-colors"
+      >
+        解鎖開啟 ✦
+      </button>
+      <p id="password-error" class="text-xs text-red-700 min-h-[1rem]"></p>
+    </div>
+  </div>
+
+  <!-- ==================== 頂部導覽列 ==================== -->
+  <nav class="sticky top-0 z-40 backdrop-blur-md bg-midnight/90 border-b border-gold/25">
+    <div class="max-w-4xl mx-auto px-5 h-14 flex items-center justify-between">
+      <button type="button" onclick="navigateToHome('top')" class="font-serif text-goldLight tracking-[0.2em] text-sm flex items-center gap-2 hover:text-parchment transition-colors">
+        <span class="text-gold">✦</span>
+        <span>2026</span>
+      </button>
+
+      <div class="flex items-center gap-5 sm:gap-7 text-sm text-parchment/80">
+        <button type="button" onclick="navigateToHome('timeline')" class="hover:text-goldLight transition-colors">時間軸</button>
+        <button type="button" onclick="navigateToHome('gallery')" class="hover:text-goldLight transition-colors">攝影精選</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== 主視圖（年度總結首頁） ==================== -->
+  <main id="main-view" class="max-w-4xl w-full mx-auto px-5 pb-24 flex-1">
+
+    <!-- 封面區 -->
+    <header id="top" class="pt-20 pb-16 sm:pt-24 sm:pb-20 text-center">
+      <div class="inline-flex items-center gap-3 text-gold/80 text-xs tracking-[0.25em] mb-6">
+        <span class="w-8 h-[1px] bg-gold/60"></span>
+        <span>✦</span>
+        <span class="w-8 h-[1px] bg-gold/60"></span>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-5xl font-semibold tracking-wider text-parchment mb-4">
+        2026 年度總結
+      </h1>
+      <p class="text-parchment/75 text-base sm:text-lg font-light max-w-lg mx-auto leading-relaxed">
+        紀錄這一年的生活碎片、拍下的照片，還有我們一起玩過的小事。
+      </p>
+    </header>
+
+    <!-- ==================== Section 1：時間軸 ==================== -->
+    <section id="timeline" class="pt-8 pb-20 scroll-mt-16">
+      <div class="text-center mb-12">
+        <p class="text-gold text-xs tracking-[0.2em] mb-2">✦ 01</p>
+        <h2 class="font-serif text-2xl sm:text-3xl tracking-wide text-parchment">時間軸</h2>
+        <p class="text-parchment/60 text-sm mt-2">點擊月份卡片，進入該月的回顧內頁</p>
+      </div>
+
+      <div class="relative pl-6 sm:pl-10 space-y-6 before:content-[''] before:absolute before:left-[7px] sm:before:left-[15px] before:top-3 before:bottom-3 before:w-[1px] before:bg-gold/45">
+
+        <!-- 1 月 -->
+        <article class="relative">
+          <span class="absolute -left-[23px] sm:-left-[31px] top-7 w-3 h-3 rotate-45 bg-gold border border-midnight"></span>
+          <button type="button" onclick="openMonthView('january')" class="w-full text-left parchment-card rounded-lg p-6 sm:p-7 hover:-translate-y-0.5 transition-all duration-200 group">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink">1月｜今年最廢的一個月</h3>
+              <span class="inline-flex items-center gap-1.5 text-xs px-3 py-1 rounded-full border border-gold/70 text-ink bg-parchmentSoft/70 group-hover:bg-gold group-hover:text-midnight transition-colors">
+                <span>Color Hunt ✦ 點擊進入</span>
+              </span>
+            </div>
+            <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+              雖然說是今年最廢的一個月，但還是記得我們一起在街頭玩了 Color Hunt。點進來看看你還記不記得當時抽到的顏色。
+            </p>
+          </button>
+        </article>
+
+        <!-- 2 月 -->
+        <article class="relative">
+          <span class="absolute -left-[23px] sm:-left-[31px] top-7 w-3 h-3 rotate-45 bg-gold border border-midnight"></span>
+          <button type="button" onclick="openMonthView('february')" class="w-full text-left parchment-card rounded-lg p-6 sm:p-7 hover:-translate-y-0.5 transition-all duration-200 group">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink">2月｜買了定期票後開始跑來跑去到處玩的一個月</h3>
+              <span class="inline-flex items-center gap-1.5 text-xs px-3 py-1 rounded-full border border-gold/70 text-ink bg-parchmentSoft/70 group-hover:bg-gold group-hover:text-midnight transition-colors">
+                <span>點擊展開紀錄 ✦</span>
+              </span>
+            </div>
+            <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+              看很多的展、跟媽媽去基隆夜市、鶯歌一日遊、台南三天兩夜、跟阿儀賞花。
+            </p>
+          </button>
+        </article>
+
+        <!-- 3 月 -->
+        <article class="relative">
+          <span class="absolute -left-[23px] sm:-left-[31px] top-7 w-3 h-3 rotate-45 bg-gold border border-midnight"></span>
+          <button type="button" onclick="openMonthView('march')" class="w-full text-left parchment-card rounded-lg p-6 sm:p-7 hover:-translate-y-0.5 transition-all duration-200 group">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink">3月｜開學後的忙裡偷閒</h3>
+              <span class="inline-flex items-center gap-1.5 text-xs px-3 py-1 rounded-full border border-gold/70 text-ink bg-parchmentSoft/70 group-hover:bg-gold group-hover:text-midnight transition-colors">
+                <span>翻翻字卡 ✦ 點擊進入</span>
+              </span>
+            </div>
+            <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+              這個月開始了「攝影強化月」，把忙裡偷閒的有趣碎片收進了字卡裡。
+            </p>
+          </button>
+        </article>
+
+        <!-- 4 月 -->
+        <article class="relative">
+          <span class="absolute -left-[23px] sm:-left-[31px] top-7 w-3 h-3 rotate-45 bg-gold border border-midnight"></span>
+          <button type="button" onclick="openMonthView('april')" class="w-full text-left parchment-card rounded-lg p-6 sm:p-7 hover:-translate-y-0.5 transition-all duration-200 group">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink">4月｜事件時間軸</h3>
+              <span class="inline-flex items-center gap-1.5 text-xs px-3 py-1 rounded-full border border-gold/70 text-ink bg-parchmentSoft/70 group-hover:bg-gold group-hover:text-midnight transition-colors">
+                <span>點擊瀏覽事件 ✦</span>
+              </span>
+            </div>
+            <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+              復興校慶、清明連假讀書日、飛哥慶功宴、攝影講座、幫阿儀拍畢照。
+            </p>
+          </button>
+        </article>
+
+        <!-- 5 月 -->
+        <article class="relative">
+          <span class="absolute -left-[23px] sm:-left-[31px] top-7 w-3 h-3 rotate-45 bg-gold border border-midnight"></span>
+          <button type="button" onclick="openMonthView('may')" class="w-full text-left parchment-card rounded-lg p-6 sm:p-7 hover:-translate-y-0.5 transition-all duration-200 group">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink">5月｜到處參加活動的一個月</h3>
+              <span class="inline-flex items-center gap-1.5 text-xs px-3 py-1 rounded-full border border-gold/70 text-ink bg-parchmentSoft/70 group-hover:bg-gold group-hover:text-midnight transition-colors">
+                <span>點擊進入 ✦</span>
+              </span>
+            </div>
+            <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+              有一週皮克敏紀錄、各種宅宅與攝影活動，還有畢業典禮。
+            </p>
+          </button>
+        </article>
+
+        <!-- 6 月 -->
+        <article class="relative">
+          <span class="absolute -left-[23px] sm:-left-[31px] top-7 w-3 h-3 rotate-45 bg-gold border border-midnight"></span>
+          <button type="button" onclick="openMonthView('june')" class="w-full text-left parchment-card rounded-lg p-6 sm:p-7 hover:-translate-y-0.5 transition-all duration-200 group">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink">6月｜六月沒什麼 忙死了沒什麼 無聊的一個月</h3>
+              <span class="inline-flex items-center gap-1.5 text-xs px-3 py-1 rounded-full border border-gold/70 text-ink bg-parchmentSoft/70 group-hover:bg-gold group-hover:text-midnight transition-colors">
+                <span>點擊進入 ✦</span>
+              </span>
+            </div>
+            <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+              只有一件事值得記一下。
+            </p>
+          </button>
+        </article>
+
+        <!-- 7 月（不可點擊） -->
+        <article class="relative">
+          <span class="absolute -left-[23px] sm:-left-[31px] top-7 w-3 h-3 rotate-45 bg-gold/40 border border-midnight"></span>
+          <div class="w-full text-left parchment-card rounded-lg p-6 sm:p-7 opacity-80 cursor-default select-none">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-1">
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink/80">7月｜沒什麼 忙死了沒什麼 無聊的一個月</h3>
+            </div>
+            <p class="text-xs text-inkMuted/75 mt-2">
+              （真的沒什麼，點不進去）
+            </p>
+          </div>
+        </article>
+
+        <!-- 8 月 -->
+        <article class="relative">
+          <span class="absolute -left-[23px] sm:-left-[31px] top-7 w-3 h-3 rotate-45 bg-gold border border-midnight"></span>
+          <button type="button" onclick="openMonthView('august')" class="w-full text-left parchment-card rounded-lg p-6 sm:p-7 hover:-translate-y-0.5 transition-all duration-200 group">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink">8月｜去北海道玩以外沒什麼的一個月</h3>
+              <span class="inline-flex items-center gap-1.5 text-xs px-3 py-1 rounded-full border border-gold/70 text-ink bg-parchmentSoft/70 group-hover:bg-gold group-hover:text-midnight transition-colors">
+                <span>北海道旅遊 ✦ 點擊進入</span>
+              </span>
+            </div>
+            <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+              遊記與一路上的奇怪發現。
+            </p>
+          </button>
+        </article>
+
+        <!-- 9–12 月 -->
+        <article class="relative">
+          <span class="absolute -left-[23px] sm:-left-[31px] top-7 w-3 h-3 rotate-45 bg-gold border border-midnight"></span>
+          <button type="button" onclick="openMonthView('sepDec')" class="w-full text-left parchment-card rounded-lg p-6 sm:p-7 hover:-translate-y-0.5 transition-all duration-200 group">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink">9–12月｜沒幹嘛，開學、備考、做報告的日子</h3>
+              <span class="inline-flex items-center gap-1.5 text-xs px-3 py-1 rounded-full border border-gold/70 text-ink bg-parchmentSoft/70 group-hover:bg-gold group-hover:text-midnight transition-colors">
+                <span>課程收穫 ✦ 點擊進入</span>
+              </span>
+            </div>
+            <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+              生成式 AI 應用、各種報告與重刷排球少年。
+            </p>
+          </button>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==================== Section 2：攝影精選（27 張，零文字說明） ==================== -->
+    <section id="gallery" class="pt-12 pb-20 scroll-mt-16">
+      <div class="text-center mb-12">
+        <p class="text-gold text-xs tracking-[0.2em] mb-2">✦ 02</p>
+        <h2 class="font-serif text-2xl sm:text-3xl tracking-wide text-parchment">攝影精選</h2>
+        <p class="text-parchment/60 text-sm mt-2">共 27 張，點擊照片放大檢視</p>
+      </div>
+
+      <div id="photo-selects-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5"></div>
+    </section>
+
+    <footer class="pt-12 border-t border-gold/25 text-center">
+      <p class="text-gold/70 text-xs mb-3">✦</p>
+      <p class="font-serif text-lg text-parchment/90">謝謝你們陪我一起看完 2026</p>
+    </footer>
+  </main>
+
+  <!-- ==================== 專屬內頁：1月｜今年最廢的一個月 ==================== -->
+  <section id="january-view" class="hidden max-w-4xl w-full mx-auto px-5 pt-10 pb-24 flex-1">
+    <div class="mb-8">
+      <button type="button" onclick="navigateToHome('timeline')" class="inline-flex items-center gap-2 text-sm text-goldLight hover:text-parchment border border-gold/40 rounded-full px-4 py-1.5 transition-colors">
+        <span>←</span>
+        <span>返回時間軸</span>
+      </button>
+    </div>
+
+    <header class="text-center mb-12">
+      <p class="text-gold text-xs tracking-[0.25em] mb-2">✦ JANUARY 2026</p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-parchment tracking-wide mb-4">
+        1月｜今年最廢的一個月
+      </h1>
+      <p class="text-parchment/80 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
+        還記得我們一起玩過 Color Hunt，各自抽到什麼顏色嗎？
+      </p>
+      <p class="text-parchment/55 text-sm mt-2">
+        翻開卡牌，把人和顏色正確配對起來吧！
+      </p>
+    </header>
+
+    <div class="parchment-card rounded-xl p-6 sm:p-8 mb-10">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div class="flex items-center gap-2 text-sm text-inkMuted">
+          <span class="text-gold">✦</span>
+          <span>配對進度：<strong id="match-count" class="text-ink font-semibold">0</strong> / 3</span>
+        </div>
+        <button type="button" id="shuffle-btn" class="text-xs px-4 py-1.5 rounded-full border border-gold text-ink hover:bg-gold hover:text-midnight transition-colors">
+          重新洗牌
+        </button>
+      </div>
+
+      <div id="memory-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-5 max-w-2xl mx-auto"></div>
+
+      <div class="mt-6 text-center space-y-2">
+        <p id="game-status" class="text-sm text-inkMuted min-h-[1.5rem]"></p>
+        <button type="button" id="peek-btn" class="text-xs text-inkMuted/80 underline underline-offset-4 hover:text-ink transition-colors">
+          直接偷看照片
+        </button>
+      </div>
+    </div>
+
+    <div id="january-gallery" class="hidden">
+      <div class="text-center mb-8">
+        <div class="inline-block px-5 py-2 rounded-full border border-gold/60 bg-midnightLight/80 text-goldLight text-sm mb-4">
+          解鎖當時的照片回顧 ✦
+        </div>
+        <p class="text-parchment/60 text-xs">點擊任一張照片可以放大檢視</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <button type="button" onclick="openLightbox('IMG_4483.png', '藍綠色系四宮格拼貼')" class="parchment-card rounded-lg p-3.5 text-left group hover:-translate-y-1 transition-transform">
+          <div class="aspect-[4/5] w-full rounded overflow-hidden bg-parchmentSoft mb-3">
+            <img src="IMG_4483.png" alt="藍綠色系四宮格拼貼" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          </div>
+          <p class="font-serif text-sm font-semibold text-ink text-center">藍綠色系四宮格拼貼</p>
+        </button>
+
+        <button type="button" onclick="openLightbox('IMG_4473.jpg', '紅牆綠衣街拍人像')" class="parchment-card rounded-lg p-3.5 text-left group hover:-translate-y-1 transition-transform">
+          <div class="aspect-[4/5] w-full rounded overflow-hidden bg-parchmentSoft mb-3">
+            <img src="IMG_4473.jpg" alt="紅牆綠衣街拍人像" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          </div>
+          <p class="font-serif text-sm font-semibold text-ink text-center">紅牆綠衣街拍人像</p>
+        </button>
+
+        <button type="button" onclick="openLightbox('IMG_4736.jpg', '斑馬線上的三人影子合照')" class="parchment-card rounded-lg p-3.5 text-left group hover:-translate-y-1 transition-transform">
+          <div class="aspect-[4/5] w-full rounded overflow-hidden bg-parchmentSoft mb-3">
+            <img src="IMG_4736.jpg" alt="斑馬線上的三人影子合照" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          </div>
+          <p class="font-serif text-sm font-semibold text-ink text-center">斑馬線上的三人影子合照</p>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 專屬內頁：2月｜買了定期票後開始跑來跑去到處玩的一個月 ==================== -->
+  <section id="february-view" class="hidden max-w-4xl w-full mx-auto px-5 pt-10 pb-24 flex-1">
+    <div class="mb-8">
+      <button type="button" onclick="navigateToHome('timeline')" class="inline-flex items-center gap-2 text-sm text-goldLight hover:text-parchment border border-gold/40 rounded-full px-4 py-1.5 transition-colors">
+        <span>←</span>
+        <span>返回時間軸</span>
+      </button>
+    </div>
+
+    <header class="text-center mb-12">
+      <p class="text-gold text-xs tracking-[0.25em] mb-2">✦ FEBRUARY 2026</p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-parchment tracking-wide mb-4">
+        2月｜買了定期票後開始跑來跑去到處玩的一個月
+      </h1>
+      <p class="text-parchment/60 text-sm">點擊任一標題，展開當次的紀錄與照片</p>
+    </header>
+
+    <div class="space-y-5">
+
+      <!-- 看很多的展 -->
+      <div class="parchment-card rounded-xl overflow-hidden">
+        <button type="button" aria-expanded="false" onclick="toggleAccordion(this)" class="accordion-btn w-full px-6 sm:px-8 py-5 flex items-center justify-between text-left hover:bg-parchmentSoft/45 transition-colors">
+          <span class="font-serif text-xl sm:text-2xl font-semibold text-ink">看很多的展</span>
+          <span class="accordion-chevron text-gold text-xl">›</span>
+        </button>
+        <div class="hidden px-6 sm:px-8 pb-8 pt-2 border-t border-gold/25 space-y-8">
+          <div>
+            <h3 class="font-serif text-lg font-semibold text-ink mb-2">很難看的四大古文明展</h3>
+            <p class="text-sm text-inkMuted leading-relaxed mb-4">
+              全場都是燈光和投影秀，沒有學到任何東西的感覺，只是把象徵性的模型展示出來。而且四大文明分配嚴重不均，印度文明只用一個印章台和一個小展場，牆壁上印幾個字就打發掉了。
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <button type="button" onclick="openLightbox('IMG_4659.jpg', '埃及入口')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+                <img src="IMG_4659.jpg" alt="埃及入口" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              </button>
+              <button type="button" onclick="openLightbox('IMG_4668.jpg', '宙斯投影')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+                <img src="IMG_4668.jpg" alt="宙斯投影" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              </button>
+            </div>
+          </div>
+
+          <hr class="border-gold/20" />
+
+          <div>
+            <h3 class="font-serif text-lg font-semibold text-ink mb-2">拉拉熊展</h3>
+            <p class="text-sm text-inkMuted leading-relaxed mb-4">
+              其實好像是快閃店，總之很可愛。
+            </p>
+            <button type="button" onclick="openLightbox('IMG_4684.jpg', '拉拉熊塗鴉')" class="aspect-[4/3] max-w-sm w-full rounded overflow-hidden bg-parchmentSoft border border-gold/40 block">
+              <img src="IMG_4684.jpg" alt="拉拉熊塗鴉" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+            </button>
+          </div>
+
+          <hr class="border-gold/20" />
+
+          <div>
+            <h3 class="font-serif text-lg font-semibold text-ink mb-2">松菸華山的各種展覽快閃店</h3>
+            <p class="text-sm text-inkMuted leading-relaxed mb-4">
+              原本只是想去亂看一下，結果看到他們本人來逛的簽名…？！圖一是繪師，圖二是聲優。
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <button type="button" onclick="openLightbox('IMG_4794.jpg', '人設繪師簽名')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+                <img src="IMG_4794.jpg" alt="人設繪師簽名" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              </button>
+              <button type="button" onclick="openLightbox('IMG_4750.jpg', '聲優簽名')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+                <img src="IMG_4750.jpg" alt="聲優簽名" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 跟我媽去基隆夜市x小時遊 -->
+      <div class="parchment-card rounded-xl overflow-hidden">
+        <button type="button" aria-expanded="false" onclick="toggleAccordion(this)" class="accordion-btn w-full px-6 sm:px-8 py-5 flex items-center justify-between text-left hover:bg-parchmentSoft/45 transition-colors">
+          <span class="font-serif text-xl sm:text-2xl font-semibold text-ink">跟我媽去基隆夜市x小時遊</span>
+          <span class="accordion-chevron text-gold text-xl">›</span>
+        </button>
+        <div class="hidden px-6 sm:px-8 pb-8 pt-2 border-t border-gold/25">
+          <p class="text-sm text-inkMuted leading-relaxed mb-4">
+            只是想去買麻荖結果賣完了，就跑去夜市亂買東西吃。
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <button type="button" onclick="openLightbox('IMG_4840.jpg', '基隆車站')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+              <img src="IMG_4840.jpg" alt="基隆車站" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+            </button>
+            <button type="button" onclick="openLightbox('IMG_4832.jpg', '基隆廟口夜市')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+              <img src="IMG_4832.jpg" alt="基隆廟口夜市" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 去鶯歌一日遊 -->
+      <div class="parchment-card rounded-xl overflow-hidden">
+        <button type="button" aria-expanded="false" onclick="toggleAccordion(this)" class="accordion-btn w-full px-6 sm:px-8 py-5 flex items-center justify-between text-left hover:bg-parchmentSoft/45 transition-colors">
+          <span class="font-serif text-xl sm:text-2xl font-semibold text-ink">去鶯歌一日遊</span>
+          <span class="accordion-chevron text-gold text-xl">›</span>
+        </button>
+        <div class="hidden px-6 sm:px-8 pb-8 pt-2 border-t border-gold/25">
+          <p class="text-sm text-inkMuted leading-relaxed mb-4">
+            連原本不會想進去的各種手工餐具店都進去晃了一圈。
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <button type="button" onclick="openLightbox('IMG_4915.jpg', '鶯歌夕陽剪影')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+              <img src="IMG_4915.jpg" alt="鶯歌夕陽剪影" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+            </button>
+            <button type="button" onclick="openLightbox('IMG_4892.jpg', '街頭豹紋貓咪與狗狗')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+              <img src="IMG_4892.jpg" alt="街頭豹紋貓咪與狗狗" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+            </button>
+            <button type="button" onclick="openLightbox('IMG_4884.jpg', '行人按鈕上的塗鴉')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+              <img src="IMG_4884.jpg" alt="行人按鈕上的塗鴉" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+            </button>
+            <button type="button" onclick="openLightbox('IMG_4883.jpg', '鶯歌車站站牌')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+              <img src="IMG_4883.jpg" alt="鶯歌車站站牌" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+            </button>
+            <button type="button" onclick="openLightbox('IMG_4819.jpg', '紅燈籠走廊')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+              <img src="IMG_4819.jpg" alt="紅燈籠走廊" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 台南三天兩夜 -->
+      <div class="parchment-card rounded-xl overflow-hidden">
+        <button type="button" aria-expanded="false" onclick="toggleAccordion(this)" class="accordion-btn w-full px-6 sm:px-8 py-5 flex items-center justify-between text-left hover:bg-parchmentSoft/45 transition-colors">
+          <span class="font-serif text-xl sm:text-2xl font-semibold text-ink">台南三天兩夜</span>
+          <span class="accordion-chevron text-gold text-xl">›</span>
+        </button>
+        <div class="hidden px-6 sm:px-8 pb-8 pt-2 border-t border-gold/25 space-y-6">
+          <div>
+            <h3 class="font-serif text-lg font-semibold text-ink mb-2">吃冰和瞎逛</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <button type="button" onclick="openLightbox('IMG_5078.jpg', '台南的冰')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+                <img src="IMG_5078.jpg" alt="台南的冰" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              </button>
+              <button type="button" onclick="openLightbox('IMG_5102.jpg', '我妹跟兵長比身高')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+                <img src="IMG_5102.jpg" alt="我妹跟兵長比身高" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              </button>
+            </div>
+          </div>
+
+          <hr class="border-gold/20" />
+
+          <div>
+            <h3 class="font-serif text-lg font-semibold text-ink mb-3">奇美法老展</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <button type="button" onclick="openLightbox('IMG_5120.jpg', '永保安康')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+                <img src="IMG_5120.jpg" alt="永保安康" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              </button>
+              <button type="button" onclick="openLightbox('IMG_5131.jpg', '奇美博物館與皮卡丘')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+                <img src="IMG_5131.jpg" alt="奇美博物館與皮卡丘" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              </button>
+              <button type="button" onclick="openLightbox('IMG_5134.jpg', '湖邊皮卡丘')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+                <img src="IMG_5134.jpg" alt="湖邊皮卡丘" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              </button>
+              <button type="button" onclick="openLightbox('IMG_5141.jpg', '埃及之王：法老 特展')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+                <img src="IMG_5141.jpg" alt="埃及之王：法老 特展" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              </button>
+              <button type="button" onclick="openLightbox('IMG_5158.jpg', '跟立牌合照 1')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+                <img src="IMG_5158.jpg" alt="跟立牌合照 1" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              </button>
+              <button type="button" onclick="openLightbox('IMG_5228.jpg', '跟立牌合照 2')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+                <img src="IMG_5228.jpg" alt="跟立牌合照 2" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              </button>
+              <button type="button" onclick="openLightbox('IMG_5233.jpg', '彩繪木棺內部')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+                <img src="IMG_5233.jpg" alt="彩繪木棺內部" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 跟阿儀賞花 -->
+      <div class="parchment-card rounded-xl overflow-hidden">
+        <button type="button" aria-expanded="false" onclick="toggleAccordion(this)" class="accordion-btn w-full px-6 sm:px-8 py-5 flex items-center justify-between text-left hover:bg-parchmentSoft/45 transition-colors">
+          <span class="font-serif text-xl sm:text-2xl font-semibold text-ink">跟阿儀賞花</span>
+          <span class="accordion-chevron text-gold text-xl">›</span>
+        </button>
+        <div class="hidden px-6 sm:px-8 pb-8 pt-2 border-t border-gold/25">
+          <h3 class="font-serif text-lg font-semibold text-ink mb-3">在古亭河濱公園玩的一天</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <button type="button" onclick="openLightbox('IMG_5336.jpg', '白色小花特寫')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+              <img src="IMG_5336.jpg" alt="白色小花特寫" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+            </button>
+            <button type="button" onclick="openLightbox('IMG_5328.jpg', '阿儀與紫色花海合照')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+              <img src="IMG_5328.jpg" alt="阿儀與紫色花海合照" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+            </button>
+            <button type="button" onclick="openLightbox('IMG_5269.jpg', '粉蝶花俯拍')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+              <img src="IMG_5269.jpg" alt="粉蝶花俯拍" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+            </button>
+            <button type="button" onclick="openLightbox('IMG_5267.jpg', '粉蝶花側面特寫')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+              <img src="IMG_5267.jpg" alt="粉蝶花側面特寫" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 專屬內頁：3月｜開學後的忙裡偷閒 ==================== -->
+  <section id="march-view" class="hidden max-w-4xl w-full mx-auto px-5 pt-10 pb-24 flex-1">
+    <div class="mb-8">
+      <button type="button" onclick="navigateToHome('timeline')" class="inline-flex items-center gap-2 text-sm text-goldLight hover:text-parchment border border-gold/40 rounded-full px-4 py-1.5 transition-colors">
+        <span>←</span>
+        <span>返回時間軸</span>
+      </button>
+    </div>
+
+    <header class="text-center mb-10">
+      <p class="text-gold text-xs tracking-[0.25em] mb-2">✦ MARCH 2026</p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-parchment tracking-wide mb-4">
+        3月｜開學後的忙裡偷閒
+      </h1>
+      <div class="inline-flex flex-wrap items-center justify-center gap-3 px-5 py-2.5 rounded-full border border-gold/55 bg-midnightLight/80 mt-1">
+        <span class="text-sm text-parchment/90">✦ 本月開始攝影強化月</span>
+        <span class="w-[1px] h-3.5 bg-gold/40 hidden sm:inline-block"></span>
+        <button type="button" onclick="navigateToHome('gallery')" class="text-xs text-goldLight hover:text-parchment underline underline-offset-4 transition-colors">
+          前往攝影區 →
+        </button>
+      </div>
+    </header>
+
+    <div class="flex items-center justify-between mb-4 px-1">
+      <p class="text-xs text-parchment/60">左右滑動瀏覽字卡，點擊任一張放大定格</p>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="scrollMarchCarousel(-1)" aria-label="向左滑動" class="w-8 h-8 rounded-full border border-gold/50 text-goldLight hover:bg-gold hover:text-midnight flex items-center justify-center transition-colors">
+          ‹
+        </button>
+        <button type="button" onclick="scrollMarchCarousel(1)" aria-label="向右滑動" class="w-8 h-8 rounded-full border border-gold/50 text-goldLight hover:bg-gold hover:text-midnight flex items-center justify-center transition-colors">
+          ›
+        </button>
+      </div>
+    </div>
+
+    <div id="march-carousel" class="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-6 pt-2 px-1 no-scrollbar"></div>
+  </section>
+
+  <!-- ==================== 專屬內頁：4月｜事件時間軸 ==================== -->
+  <section id="april-view" class="hidden max-w-4xl w-full mx-auto px-5 pt-10 pb-24 flex-1">
+    <div class="mb-8">
+      <button type="button" onclick="navigateToHome('timeline')" class="inline-flex items-center gap-2 text-sm text-goldLight hover:text-parchment border border-gold/40 rounded-full px-4 py-1.5 transition-colors">
+        <span>←</span>
+        <span>返回時間軸</span>
+      </button>
+    </div>
+
+    <header class="text-center mb-12">
+      <p class="text-gold text-xs tracking-[0.25em] mb-2">✦ APRIL 2026</p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-parchment tracking-wide mb-4">
+        4月｜事件時間軸
+      </h1>
+      <div class="inline-flex flex-wrap items-center justify-center gap-3 px-5 py-2.5 rounded-full border border-gold/55 bg-midnightLight/80 mt-1">
+        <span class="text-sm text-parchment/90">✦ 本月攝影強化月</span>
+        <span class="w-[1px] h-3.5 bg-gold/40 hidden sm:inline-block"></span>
+        <button type="button" onclick="navigateToHome('gallery')" class="text-xs text-goldLight hover:text-parchment underline underline-offset-4 transition-colors">
+          前往攝影區 →
+        </button>
+      </div>
+    </header>
+
+    <div class="relative pl-6 sm:pl-10 space-y-6 before:content-[''] before:absolute before:left-[7px] sm:before:left-[15px] before:top-4 before:bottom-4 before:w-[1px] before:bg-gold/45">
+
+      <!-- 事件 1：復興校慶 -->
+      <article class="relative">
+        <span class="absolute -left-[22px] sm:-left-[30px] top-6 w-3 h-3 rotate-45 bg-gold border border-midnight"></span>
+        <div class="parchment-card rounded-xl overflow-hidden">
+          <button type="button" aria-expanded="false" onclick="toggleAccordion(this)" class="accordion-btn w-full px-6 sm:px-7 py-5 flex items-center justify-between text-left hover:bg-parchmentSoft/45 transition-colors">
+            <span class="font-serif text-xl font-semibold text-ink">復興校慶</span>
+            <span class="accordion-chevron text-gold text-xl">›</span>
+          </button>
+          <div class="hidden px-6 sm:px-7 pb-7 pt-2 border-t border-gold/25">
+            <p class="text-sm sm:text-base text-inkMuted leading-relaxed mb-4">
+              找大家聊天，然後我有點忘記那天具體在幹嘛......好像到處聊? 然後我不太會自己開話題，找夏綠蒂講話的時候我腦袋在想如果有牙牙在就好了，從未如此想念過牙牙。
+            </p>
+            <button type="button" onclick="openLightbox('IMG_5684.jpg', '校慶園遊會攤位俯拍')" class="aspect-[4/3] max-w-md w-full rounded overflow-hidden bg-parchmentSoft border border-gold/40 block">
+              <img src="IMG_5684.jpg" alt="校慶園遊會攤位俯拍" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 事件 2：跟阿儀讀書的一天 -->
+      <article class="relative">
+        <span class="absolute -left-[22px] sm:-left-[30px] top-6 w-3 h-3 rotate-45 bg-gold border border-midnight"></span>
+        <div class="parchment-card rounded-xl overflow-hidden">
+          <button type="button" aria-expanded="false" onclick="toggleAccordion(this)" class="accordion-btn w-full px-6 sm:px-7 py-5 flex items-center justify-between text-left hover:bg-parchmentSoft/45 transition-colors">
+            <span class="font-serif text-xl font-semibold text-ink">跟阿儀讀書的一天</span>
+            <span class="accordion-chevron text-gold text-xl">›</span>
+          </button>
+          <div class="hidden px-6 sm:px-7 pb-7 pt-2 border-t border-gold/25 space-y-6">
+            <div>
+              <p class="text-sm sm:text-base text-inkMuted leading-relaxed mb-4">
+                眾所周知清明連假，明明是最該營業的時間，圖書館卻休息放假去了，期中死線戰士們只好另闢新據點。IG上找了一家感覺不錯的咖啡廳，但食物超難吃.......，隔壁桌好像還員工聚會，我戴著耳機，阿儀在聽隔壁桌的姊姊講甚麼。
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <button type="button" onclick="openLightbox('IMG_5706.jpg', '拿著貝果的合照')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+                  <img src="IMG_5706.jpg" alt="拿著貝果的合照" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+                </button>
+                <button type="button" onclick="openLightbox('IMG_5713.jpg', '火腿貝果與飲品特寫')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+                  <img src="IMG_5713.jpg" alt="火腿貝果與飲品特寫" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+                </button>
+              </div>
+            </div>
+
+            <hr class="border-gold/20" />
+
+            <div>
+              <p class="text-sm sm:text-base text-inkMuted leading-relaxed mb-4">
+                於是晚上爆吃一波請請。
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <button type="button" onclick="openLightbox('IMG_5722.jpg', '軟殼蟹義大利麵')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+                  <img src="IMG_5722.jpg" alt="軟殼蟹義大利麵" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+                </button>
+                <button type="button" onclick="openLightbox('IMG_5729.jpg', '生火腿披薩')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+                  <img src="IMG_5729.jpg" alt="生火腿披薩" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 事件 3：飛哥慶功宴 -->
+      <article class="relative">
+        <span class="absolute -left-[22px] sm:-left-[30px] top-6 w-3 h-3 rotate-45 bg-gold border border-midnight"></span>
+        <div class="parchment-card rounded-xl overflow-hidden">
+          <button type="button" aria-expanded="false" onclick="toggleAccordion(this)" class="accordion-btn w-full px-6 sm:px-7 py-5 flex items-center justify-between text-left hover:bg-parchmentSoft/45 transition-colors">
+            <span class="font-serif text-xl font-semibold text-ink">飛哥慶功宴</span>
+            <span class="accordion-chevron text-gold text-xl">›</span>
+          </button>
+          <div class="hidden px-6 sm:px-7 pb-7 pt-2 border-t border-gold/25">
+            <p class="text-sm sm:text-base text-inkMuted leading-relaxed mb-4">
+              被叫去打工然後吃了一頓自助，甜點超讚。
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+              <button type="button" onclick="openLightbox('IMG_6639.jpg', '會場全景')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+                <img src="IMG_6639.jpg" alt="會場全景" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              </button>
+              <button type="button" onclick="openLightbox('IMG_6644.jpg', '甜點與水果自助吧')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+                <img src="IMG_6644.jpg" alt="甜點與水果自助吧" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              </button>
+              <button type="button" onclick="openLightbox('IMG_6647.jpg', '現場現切肉品')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+                <img src="IMG_6647.jpg" alt="現場現切肉品" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              </button>
+              <button type="button" onclick="openLightbox('IMG_6648.jpg', '莓果蛋糕與藍莓塔拼盤')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+                <img src="IMG_6648.jpg" alt="莓果蛋糕與藍莓塔拼盤" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              </button>
+            </div>
+            <p class="text-sm text-inkMuted leading-relaxed">
+              話說好像是國中畢業晚會的飯店跟同一個聚會廳。
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 事件 4：和皮卡去聽攝影講座 -->
+      <article class="relative">
+        <span class="absolute -left-[22px] sm:-left-[30px] top-6 w-3 h-3 rotate-45 bg-gold border border-midnight"></span>
+        <div class="parchment-card rounded-xl overflow-hidden">
+          <button type="button" aria-expanded="false" onclick="toggleAccordion(this)" class="accordion-btn w-full px-6 sm:px-7 py-5 flex items-center justify-between text-left hover:bg-parchmentSoft/45 transition-colors">
+            <span class="font-serif text-xl font-semibold text-ink">和皮卡去聽攝影講座</span>
+            <span class="accordion-chevron text-gold text-xl">›</span>
+          </button>
+          <div class="hidden px-6 sm:px-7 pb-7 pt-2 border-t border-gold/25">
+            <p class="text-sm sm:text-base text-inkMuted leading-relaxed mb-4">
+              還附甜點欸。
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <button type="button" onclick="openLightbox('22641CB4-4E82-4179-A947-FB772A04EB29.jpg', '「如影隨行—香港」攝影展主視覺')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+                <img src="22641CB4-4E82-4179-A947-FB772A04EB29.jpg" alt="攝影展主視覺" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              </button>
+              <button type="button" onclick="openLightbox('IMG_6784.jpg', '皮卡吃點心')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+                <img src="IMG_6784.jpg" alt="皮卡吃點心" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 事件 5：幫阿儀拍畢照 -->
+      <article class="relative">
+        <span class="absolute -left-[22px] sm:-left-[30px] top-6 w-3 h-3 rotate-45 bg-gold border border-midnight"></span>
+        <div class="parchment-card rounded-xl overflow-hidden">
+          <button type="button" aria-expanded="false" onclick="toggleAccordion(this)" class="accordion-btn w-full px-6 sm:px-7 py-5 flex items-center justify-between text-left hover:bg-parchmentSoft/45 transition-colors">
+            <span class="font-serif text-xl font-semibold text-ink">幫阿儀拍畢照</span>
+            <span class="accordion-chevron text-gold text-xl">›</span>
+          </button>
+          <div class="hidden px-6 sm:px-7 pb-7 pt-2 border-t border-gold/25">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <button type="button" onclick="openLightbox('IMG_0086.jpg', '草地三人學士服合照')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+                <img src="IMG_0086.jpg" alt="草地三人學士服合照" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              </button>
+              <button type="button" onclick="openLightbox('IMG_0211.jpg', '紅磚窗前三人比愛心合照')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+                <img src="IMG_0211.jpg" alt="紅磚窗前三人比愛心合照" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              </button>
+              <button type="button" onclick="openLightbox('IMG_0306.jpg', '走廊漫步合照')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+                <img src="IMG_0306.jpg" alt="走廊漫步合照" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              </button>
+              <button type="button" onclick="openLightbox('IMG_0358.JPEG', '建築前三人舉學士帽合照')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+                <img src="IMG_0358.JPEG" alt="建築前三人舉學士帽合照" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              </button>
+              <button type="button" onclick="openLightbox('IMG_0361.JPEG', '校門「樸勤正誠」前三人合照')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+                <img src="IMG_0361.JPEG" alt="校門前三人合照" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ==================== 專屬內頁：5月｜到處參加活動的一個月 ==================== -->
+  <section id="may-view" class="hidden max-w-4xl w-full mx-auto px-5 pt-10 pb-24 flex-1">
+    <div class="mb-8">
+      <button type="button" onclick="navigateToHome('timeline')" class="inline-flex items-center gap-2 text-sm text-goldLight hover:text-parchment border border-gold/40 rounded-full px-4 py-1.5 transition-colors">
+        <span>←</span>
+        <span>返回時間軸</span>
+      </button>
+    </div>
+
+    <header class="text-center mb-12">
+      <p class="text-gold text-xs tracking-[0.25em] mb-2">✦ MAY 2026</p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-parchment tracking-wide mb-4">
+        5月｜到處參加活動的一個月
+      </h1>
+      <div class="inline-flex flex-wrap items-center justify-center gap-3 px-5 py-2.5 rounded-full border border-gold/55 bg-midnightLight/80 mt-1">
+        <span class="text-sm text-parchment/90">✦ 本月攝影強化月</span>
+        <span class="w-[1px] h-3.5 bg-gold/40 hidden sm:inline-block"></span>
+        <button type="button" onclick="navigateToHome('gallery')" class="text-xs text-goldLight hover:text-parchment underline underline-offset-4 transition-colors">
+          前往攝影區 →
+        </button>
+      </div>
+    </header>
+
+    <div class="parchment-card rounded-xl p-6 sm:p-8 space-y-6 mb-14">
+      <button type="button" onclick="openLightbox('IMG_7284.jpg', '皮克敏的開場')" class="max-w-lg mx-auto rounded overflow-hidden bg-parchmentSoft border border-gold/40 block">
+        <img src="IMG_7284.jpg" alt="皮克敏的開場" class="w-full h-auto object-cover hover:scale-105 transition-transform duration-300" />
+      </button>
+      <p class="text-base text-ink text-center leading-relaxed font-medium">
+        最開始必須先放，這是我四月底五月初的有一週皮克敏紀錄，神威可愛吧!
+      </p>
+
+      <hr class="border-gold/25" />
+
+      <p class="text-sm sm:text-base text-inkMuted text-center leading-relaxed">
+        活動中間略，部分宅宅活動，部分攝影活動，跟攝影有關我要丟到攝影專區
+      </p>
+
+      <div class="rounded-lg bg-parchmentSoft/80 border border-gold/45 px-5 py-4 text-center">
+        <p class="font-serif text-lg sm:text-xl font-semibold text-ink">
+          主要事件：畢業典禮，但我不想放自己照片。
+        </p>
+      </div>
+
+      <p class="text-sm sm:text-base text-inkMuted text-center italic pt-2">
+        於是這個月就以文字度過吧......?
+      </p>
+    </div>
+
+    <div id="may-reveal-trigger" class="text-center py-4">
+      <button type="button" id="may-reveal-now-btn" class="text-xs text-goldLight/75 hover:text-goldLight underline underline-offset-4 transition-colors">
+        立刻揭曉
+      </button>
+    </div>
+
+    <div id="may-secret-quiz" class="hidden space-y-6 mt-6">
+      <div class="text-center mb-8">
+        <p class="text-gold text-xs tracking-[0.2em] mb-2">✦</p>
+        <h2 class="font-serif text-2xl sm:text-3xl text-parchment mb-2">
+          騙你的，這個月還是有發現奇怪的東西
+        </h2>
+        <p class="text-parchment/70 text-sm">來玩一下選擇問答題</p>
+      </div>
+
+      <div class="parchment-card rounded-xl p-6 sm:p-7">
+        <p class="font-serif text-lg font-semibold text-ink mb-4">
+1. 月初我有天跑去信義區和三創玩，但那天其實有個最主要目的，猜猜看是甚麼?
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="may-q1">
+          <button type="button" onclick="checkMayChoice('may-q1', this, false, 'may-q1-msg', '答對了！就是為了幫妹妹買生日禮物。', '不是喔，再猜猜看！')" class="text-left text-sm px-4 py-3 rounded-lg border border-gold/55 text-ink hover:bg-gold/15 transition-colors">a. 玩皮克敏</button>
+          <button type="button" onclick="checkMayChoice('may-q1', this, false, 'may-q1-msg', '答對了！就是為了幫妹妹買生日禮物。', '不是喔，再猜猜看！')" class="text-left text-sm px-4 py-3 rounded-lg border border-gold/55 text-ink hover:bg-gold/15 transition-colors">b. 聽說有人公器私用把動漫角色弄到施工版上當然要去看一下</button>
+          <button type="button" onclick="checkMayChoice('may-q1', this, false, 'may-q1-msg', '答對了！就是為了幫妹妹買生日禮物。', '不是喔，再猜猜看！')" class="text-left text-sm px-4 py-3 rounded-lg border border-gold/55 text-ink hover:bg-gold/15 transition-colors">c. 信義區離政大近，考完期中當然要去一下</button>
+          <button type="button" onclick="checkMayChoice('may-q1', this, true, 'may-q1-msg', '答對了！正解就是 d. 幫我妹買生日禮物 ✦', '不是喔，再猜猜看！')" class="text-left text-sm px-4 py-3 rounded-lg border border-gold/55 text-ink hover:bg-gold/15 transition-colors">d. 幫我妹買生日禮物</button>
+        </div>
+        <p id="may-q1-msg" class="text-sm text-inkMuted mt-3 min-h-[1.25rem]"></p>
+      </div>
+
+      <div class="parchment-card rounded-xl p-6 sm:p-7">
+        <p class="font-serif text-lg font-semibold text-ink mb-4">
+2. 我吃了幾次31冰淇淋
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <input id="may-q2-input" type="number" placeholder="猜一個數字" class="w-40 px-4 py-2 rounded-lg border border-gold/70 bg-white/80 text-ink text-sm focus:outline-none focus:border-gold" />
+          <button type="button" onclick="checkMayQ2()" class="px-5 py-2 rounded-full border border-gold bg-gold/15 text-ink text-sm hover:bg-gold hover:text-midnight transition-colors">
+            確定
+          </button>
+        </div>
+        <p id="may-q2-msg" class="text-sm text-inkMuted mt-3 min-h-[1.25rem]"></p>
+      </div>
+
+      <div class="parchment-card rounded-xl p-6 sm:p-7">
+        <p class="font-serif text-lg font-semibold text-ink mb-4">
+3. 猜猜看烏龜的四肢和頭是甚麼
+        </p>
+        <button type="button" onclick="openLightbox('IMG_8359.jpg', '烏龜造型菠蘿麵包')" class="max-w-md rounded overflow-hidden bg-parchmentSoft border border-gold/40 mb-4 block">
+          <img src="IMG_8359.jpg" alt="烏龜造型菠蘿麵包" class="w-full h-auto object-cover hover:scale-105 transition-transform duration-300" />
+        </button>
+        <div class="flex flex-wrap items-center gap-3">
+          <input id="may-q3-input" type="text" placeholder="輸入你的答案" class="w-56 px-4 py-2 rounded-lg border border-gold/70 bg-white/80 text-ink text-sm focus:outline-none focus:border-gold" />
+          <button type="button" onclick="checkMayQ3()" class="px-5 py-2 rounded-full border border-gold bg-gold/15 text-ink text-sm hover:bg-gold hover:text-midnight transition-colors">
+            確定
+          </button>
+        </div>
+        <p id="may-q3-msg" class="text-sm text-inkMuted mt-3 min-h-[1.25rem]"></p>
+      </div>
+
+      <div class="parchment-card rounded-xl p-6 sm:p-7">
+        <p class="font-serif text-lg font-semibold text-ink mb-4">
+4. 這個月我有寄明信片給小妤......你有收到嗎🥹
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <input id="may-q4-input" type="text" placeholder="告訴我你有沒有收到" class="w-56 px-4 py-2 rounded-lg border border-gold/70 bg-white/80 text-ink text-sm focus:outline-none focus:border-gold" />
+          <button type="button" onclick="submitMayQ4()" class="px-5 py-2 rounded-full border border-gold bg-gold/15 text-ink text-sm hover:bg-gold hover:text-midnight transition-colors">
+            送出
+          </button>
+        </div>
+        <p id="may-q4-msg" class="text-sm text-inkMuted mt-3 min-h-[1.25rem]"></p>
+      </div>
+
+      <div class="parchment-card rounded-xl p-6 sm:p-7">
+        <p class="font-serif text-lg font-semibold text-ink mb-4">
+5. 我在中山碰到了奇怪的活動... 他們居然在廣場中央放了超大顆的...?
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="may-q5">
+          <button type="button" onclick="checkMayChoice('may-q5', this, true, 'may-q5-msg', '答對了！正解就是 a. 奇異果 ✦', '不是喔，正解是 a. 奇異果！')" class="text-sm px-4 py-3 rounded-lg border border-gold/55 text-ink hover:bg-gold/15 transition-colors">a. 奇異果</button>
+          <button type="button" onclick="checkMayChoice('may-q5', this, false, 'may-q5-msg', '答對了！正解就是 a. 奇異果 ✦', '不是喔，正解是 a. 奇異果！')" class="text-sm px-4 py-3 rounded-lg border border-gold/55 text-ink hover:bg-gold/15 transition-colors">b. 蘋果</button>
+          <button type="button" onclick="checkMayChoice('may-q5', this, false, 'may-q5-msg', '答對了！正解就是 a. 奇異果 ✦', '不是喔，正解是 a. 奇異果！')" class="text-sm px-4 py-3 rounded-lg border border-gold/55 text-ink hover:bg-gold/15 transition-colors">c. 鳳梨</button>
+          <button type="button" onclick="checkMayChoice('may-q5', this, false, 'may-q5-msg', '答對了！正解就是 a. 奇異果 ✦', '不是喔，正解是 a. 奇異果！')" class="text-sm px-4 py-3 rounded-lg border border-gold/55 text-ink hover:bg-gold/15 transition-colors">d. 香蕉</button>
+        </div>
+        <p id="may-q5-msg" class="text-sm text-inkMuted mt-3 min-h-[1.25rem]"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 專屬內頁：6月｜六月沒什麼 忙死了沒什麼 無聊的一個月 ==================== -->
+  <section id="june-view" class="hidden max-w-4xl w-full mx-auto px-5 pt-10 pb-24 flex-1">
+    <div class="mb-8">
+      <button type="button" onclick="navigateToHome('timeline')" class="inline-flex items-center gap-2 text-sm text-goldLight hover:text-parchment border border-gold/40 rounded-full px-4 py-1.5 transition-colors">
+        <span>←</span>
+        <span>返回時間軸</span>
+      </button>
+    </div>
+
+    <header class="text-center mb-12">
+      <p class="text-gold text-xs tracking-[0.25em] mb-2">✦ JUNE 2026</p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-parchment tracking-wide mb-4">
+        6月｜六月沒什麼 忙死了沒什麼 無聊的一個月
+      </h1>
+    </header>
+
+    <div class="parchment-card rounded-xl p-6 sm:p-8 max-w-2xl mx-auto">
+      <p class="font-serif text-xl sm:text-2xl font-semibold text-ink text-center mb-6">
+        6/22 我開始補習，阿儀入職第一天
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <button type="button" onclick="openLightbox('IMG_9471.jpg', '阿儀送的美國糖')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+          <img src="IMG_9471.jpg" alt="阿儀送的美國糖" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+        </button>
+        <button type="button" onclick="openLightbox('IMG_9463.jpg', '和牙牙吃冰')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+          <img src="IMG_9463.jpg" alt="和牙牙吃冰" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 專屬內頁：8月｜北海道旅遊（雙區塊入口） ==================== -->
+  <section id="august-view" class="hidden max-w-4xl w-full mx-auto px-5 pt-10 pb-24 flex-1">
+    <div class="mb-8">
+      <button type="button" onclick="navigateToHome('timeline')" class="inline-flex items-center gap-2 text-sm text-goldLight hover:text-parchment border border-gold/40 rounded-full px-4 py-1.5 transition-colors">
+        <span>←</span>
+        <span>返回時間軸</span>
+      </button>
+    </div>
+
+    <header class="text-center mb-12">
+      <p class="text-gold text-xs tracking-[0.25em] mb-2">✦ AUGUST 2026</p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-parchment tracking-wide mb-3">
+        北海道旅遊
+      </h1>
+      <p class="text-parchment/65 text-sm">去北海道玩以外沒什麼的一個月</p>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+      <button type="button" onclick="openMonthView('augustTravel')" class="parchment-card rounded-xl p-5 sm:p-6 text-left group hover:-translate-y-1 transition-all duration-200 flex flex-col">
+        <div class="aspect-[4/3] w-full rounded-lg bg-parchmentSoft border border-gold/40 overflow-hidden mb-5">
+          <img src="IMG_0125.jpg" alt="北海道廳舊本廳舍" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink">遊記</h2>
+          <span class="text-xs px-3 py-1 rounded-full border border-gold/70 text-ink bg-parchmentSoft/70 group-hover:bg-gold group-hover:text-midnight transition-colors">
+            查看日期 →
+          </span>
+        </div>
+        <p class="text-sm text-inkMuted mt-2">8/7 – 8/12 札幌、小樽、美瑛與富良野紀錄</p>
+      </button>
+
+      <button type="button" onclick="openMonthView('augustFinds')" class="parchment-card rounded-xl p-5 sm:p-6 text-left group hover:-translate-y-1 transition-all duration-200 flex flex-col">
+        <div class="aspect-[4/3] w-full rounded-lg bg-parchmentSoft border border-gold/40 overflow-hidden mb-5">
+          <img src="IMG_0132.jpg" alt="一路上的奇怪發現" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink">一路上的奇怪發現</h2>
+          <span class="text-xs px-3 py-1 rounded-full border border-gold/70 text-ink bg-parchmentSoft/70 group-hover:bg-gold group-hover:text-midnight transition-colors">
+            點擊進入 →
+          </span>
+        </div>
+        <p class="text-sm text-inkMuted mt-2">路上遇到的各種好玩東西（共 14 張）</p>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== 8月子分頁：北海道「遊記」日期列表 ==================== -->
+  <section id="august-travel-view" class="hidden max-w-4xl w-full mx-auto px-5 pt-10 pb-24 flex-1">
+    <div class="mb-8 flex flex-wrap items-center gap-3">
+      <button type="button" onclick="openMonthView('august')" class="inline-flex items-center gap-2 text-sm text-goldLight hover:text-parchment border border-gold/40 rounded-full px-4 py-1.5 transition-colors">
+        <span>←</span>
+        <span>返回北海道旅遊</span>
+      </button>
+    </div>
+
+    <header class="text-center mb-12">
+      <p class="text-gold text-xs tracking-[0.25em] mb-2">✦ HOKKAIDO TRAVELOGUE</p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-parchment tracking-wide mb-3">
+        遊記
+      </h1>
+      <p class="text-parchment/60 text-sm">點擊日期卡片，查看當天的照片與解說</p>
+    </header>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <button type="button" onclick="openAugustDay('0807')" class="parchment-card rounded-xl p-5 text-left group hover:-translate-y-1 transition-all duration-200">
+        <div class="aspect-[16/10] w-full rounded-lg bg-parchmentSoft border border-gold/40 overflow-hidden mb-4">
+          <img src="IMG_0135.jpg" alt="8/7 抵達札幌" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-serif text-xl font-semibold text-ink">8/7 抵達札幌</h2>
+          <span class="text-gold group-hover:translate-x-0.5 transition-transform">→</span>
+        </div>
+      </button>
+
+      <button type="button" onclick="openAugustDay('0808')" class="parchment-card rounded-xl p-5 text-left group hover:-translate-y-1 transition-all duration-200">
+        <div class="aspect-[16/10] w-full rounded-lg bg-parchmentSoft border border-gold/40 overflow-hidden mb-4">
+          <img src="IMG_0235.jpg" alt="8/8 玩小樽" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-serif text-xl font-semibold text-ink">8/8 玩小樽</h2>
+          <span class="text-gold group-hover:translate-x-0.5 transition-transform">→</span>
+        </div>
+      </button>
+
+      <button type="button" onclick="openAugustDay('0809')" class="parchment-card rounded-xl p-5 text-left group hover:-translate-y-1 transition-all duration-200">
+        <div class="aspect-[16/10] w-full rounded-lg bg-parchmentSoft border border-gold/40 overflow-hidden mb-4">
+          <img src="IMG_0849.jpg" alt="8/9-10 美瑛富良野" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-serif text-xl font-semibold text-ink">8/9-10 美瑛富良野</h2>
+          <span class="text-gold group-hover:translate-x-0.5 transition-transform">→</span>
+        </div>
+      </button>
+
+      <button type="button" onclick="openAugustDay('0811')" class="parchment-card rounded-xl p-5 text-left group hover:-translate-y-1 transition-all duration-200">
+        <div class="aspect-[16/10] w-full rounded-lg bg-parchmentSoft border border-gold/40 overflow-hidden mb-4">
+          <img src="IMG_0737.jpg" alt="8/11-12 玩札幌" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-serif text-xl font-semibold text-ink">8/11-12 玩札幌</h2>
+          <span class="text-gold group-hover:translate-x-0.5 transition-transform">→</span>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== 8月子分頁：北海道「遊記」單日詳情 ==================== -->
+  <section id="august-day-view" class="hidden max-w-4xl w-full mx-auto px-5 pt-10 pb-24 flex-1">
+    <div class="mb-8 flex flex-wrap items-center gap-3">
+      <button type="button" onclick="openMonthView('augustTravel')" class="inline-flex items-center gap-2 text-sm text-goldLight hover:text-parchment border border-gold/40 rounded-full px-4 py-1.5 transition-colors">
+        <span>←</span>
+        <span>返回遊記</span>
+      </button>
+    </div>
+
+    <header class="text-center mb-12">
+      <p id="august-day-kicker" class="text-gold text-xs tracking-[0.25em] mb-2">✦ HOKKAIDO</p>
+      <h1 id="august-day-title" class="font-serif text-3xl sm:text-4xl font-semibold text-parchment tracking-wide mb-3">
+        8/7 抵達札幌
+      </h1>
+    </header>
+
+    <div class="parchment-card rounded-xl p-6 sm:p-8 max-w-3xl mx-auto space-y-6">
+      <div id="august-day-photos" class="grid grid-cols-1 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 8月子分頁：一路上的奇怪發現（14 張完整填入） ==================== -->
+  <section id="august-finds-view" class="hidden max-w-4xl w-full mx-auto px-5 pt-10 pb-24 flex-1">
+    <div class="mb-8">
+      <button type="button" onclick="openMonthView('august')" class="inline-flex items-center gap-2 text-sm text-goldLight hover:text-parchment border border-gold/40 rounded-full px-4 py-1.5 transition-colors">
+        <span>←</span>
+        <span>返回北海道旅遊</span>
+      </button>
+    </div>
+
+    <header class="text-center mb-12">
+      <p class="text-gold text-xs tracking-[0.25em] mb-2">✦ FUNNY DISCOVERIES</p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-parchment tracking-wide mb-3">
+        一路上的奇怪發現
+      </h1>
+      <p class="text-parchment/65 text-sm">旅途中收集到的各種謎樣招牌與日常彩蛋（點擊放大）</p>
+    </header>
+
+    <div id="august-finds-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-6"></div>
+  </section>
+
+  <!-- ==================== 專屬內頁：9–12月｜課程收穫 ==================== -->
+  <section id="sep-dec-view" class="hidden max-w-4xl w-full mx-auto px-5 pt-10 pb-24 flex-1">
+    <div class="mb-8">
+      <button type="button" onclick="navigateToHome('timeline')" class="inline-flex items-center gap-2 text-sm text-goldLight hover:text-parchment border border-gold/40 rounded-full px-4 py-1.5 transition-colors">
+        <span>←</span>
+        <span>返回時間軸</span>
+      </button>
+    </div>
+
+    <header class="text-center mb-12">
+      <p class="text-gold text-xs tracking-[0.25em] mb-2">✦ SEPTEMBER – DECEMBER 2026</p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-parchment tracking-wide mb-3">
+        課程收穫
+      </h1>
+      <p class="text-parchment/65 text-sm">沒幹嘛，開學、備考、做報告的日子</p>
+    </header>
+
+    <div class="space-y-8 max-w-2xl mx-auto">
+      <div class="parchment-card rounded-xl p-6 sm:p-8 space-y-6">
+        <div class="text-base sm:text-lg text-ink leading-relaxed space-y-1.5">
+          <p>這學期收穫最大的課程應該是生成式AI應用? 學會用很多AI技巧像現在的互動網頁</p>
+          <p>還可以做遊戲:)</p>
+          <p>其他課程一個做分析的、一個網頁基本演算法的(我都不懂，gemini是我最好的朋友)</p>
+        </div>
+
+        <hr class="border-gold/30" />
+
+        <div class="text-base sm:text-lg text-ink leading-relaxed space-y-1.5">
+          <p>然後排球少年很好看，最近在重刷</p>
+          <p>歡迎明年來看我家赤葦打球</p>
+        </div>
+      </div>
+
+      <div class="parchment-card rounded-xl p-5 sm:p-6">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <h2 class="font-serif text-lg sm:text-xl font-semibold text-ink">排球少年 預告片</h2>
+          <span class="text-gold text-xs">✦</span>
+        </div>
+
+        <div class="aspect-video w-full rounded-lg overflow-hidden bg-midnight border border-gold/45 mb-4">
+          <iframe
+            class="w-full h-full"
+            src="https://www.youtube.com/embed/uOzeiNsBN4g"
+            title="排球少年 預告片"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="text-center">
+          <a
+            href="https://www.youtube.com/watch?v=uOzeiNsBN4g"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-sm px-5 py-2 rounded-full border border-gold text-ink bg-parchmentSoft/70 hover:bg-gold hover:text-midnight transition-colors"
+          >
+            <span>前往 YouTube 觀看預告片 →</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3月放大定格與 3D 翻轉 Modal ==================== -->
+  <div id="march-focus-modal" class="fixed inset-0 z-50 hidden bg-midnight/90 backdrop-blur-sm flex items-center justify-center p-5" onclick="closeMarchFocus(event)">
+    <div class="w-full max-w-sm flex flex-col items-center">
+      <div class="w-full flex items-center justify-between mb-3">
+        <span class="text-xs text-goldLight/85 tracking-wider">點擊卡片即可翻到背面 ✦</span>
+        <button type="button" onclick="closeMarchFocus()" class="text-parchment/80 hover:text-goldLight text-xs border border-gold/40 rounded-full px-3.5 py-1 transition-colors">
+          關閉 ×
+        </button>
+      </div>
+
+      <div id="march-flip-wrapper" class="focus-flip-wrapper w-full h-[420px] sm:h-[460px]" onclick="toggleMarchFlip(event)">
+        <div class="focus-flip-inner">
+          <div class="focus-flip-face parchment-card rounded-xl p-8 flex flex-col items-center justify-center text-center">
+            <span class="text-gold text-sm mb-4">✦</span>
+            <p id="focus-card-num" class="text-[11px] text-inkMuted tracking-[0.2em] mb-3">01</p>
+            <h3 id="focus-card-title" class="font-serif text-2xl sm:text-3xl font-semibold text-ink leading-snug mb-6"></h3>
+            <div class="w-10 h-[1px] bg-gold/60 mb-6"></div>
+            <p class="text-xs text-inkMuted/80">輕點一下翻看背面照片與紀錄</p>
+          </div>
+
+          <div class="focus-flip-face focus-flip-back parchment-card rounded-xl p-5 flex flex-col">
+            <div class="aspect-[4/3] w-full rounded-lg bg-parchmentSoft border border-gold/50 overflow-hidden mb-4">
+              <img id="focus-card-img" src="" alt="" class="w-full h-full object-contain" />
+            </div>
+            <h4 id="focus-card-back-title" class="font-serif text-base font-semibold text-ink mb-2"></h4>
+            <p id="focus-card-caption" class="text-sm text-inkMuted leading-relaxed flex-1"></p>
+            <p class="text-[11px] text-gold text-center mt-3">再點一下翻回正面 ✦</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 照片放大燈箱（Lightbox） ==================== -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-midnight/90 backdrop-blur-sm flex items-center justify-center p-5" onclick="closeLightbox(event)">
+    <div class="max-w-3xl w-full flex flex-col items-center">
+      <button type="button" onclick="closeLightbox()" class="self-end mb-3 text-parchment/80 hover:text-goldLight text-sm border border-gold/40 rounded-full px-4 py-1 transition-colors">
+        關閉 ×
+      </button>
+      <div class="parchment-card rounded-lg p-3 sm:p-4 max-h-[80vh] flex flex-col items-center">
+        <img id="lightbox-img" src="" alt="" class="max-h-[68vh] w-auto rounded object-contain" />
+        <p id="lightbox-caption" class="font-serif text-sm text-ink mt-3"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- 密碼鎖驗證 ----------
+    const PASSCODE = '秋刀魚';
+    const passwordGate = document.getElementById('password-gate');
+    const passwordInput = document.getElementById('password-input');
+    const passwordSubmit = document.getElementById('password-submit');
+    const passwordError = document.getElementById('password-error');
+
+    function checkPassword() {
+      const value = passwordInput.value.trim();
+      if (value === PASSCODE) {
+        passwordGate.classList.add('hidden');
+        document.body.style.overflow = '';
+      } else {
+        passwordError.textContent = '密碼好像不太對，再試一次看看 ✦';
+      }
+    }
+
+    if (passwordGate) {
+      document.body.style.overflow = 'hidden';
+      passwordSubmit.addEventListener('click', checkPassword);
+      passwordInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') checkPassword();
+      });
+    }
+
+    // ---------- 視圖切換：首頁 ↔ 各月份內頁 ----------
+    const mainView = document.getElementById('main-view');
+    const monthViews = {
+      january: document.getElementById('january-view'),
+      february: document.getElementById('february-view'),
+      march: document.getElementById('march-view'),
+      april: document.getElementById('april-view'),
+      may: document.getElementById('may-view'),
+      june: document.getElementById('june-view'),
+      august: document.getElementById('august-view'),
+      augustTravel: document.getElementById('august-travel-view'),
+      augustDay: document.getElementById('august-day-view'),
+      augustFinds: document.getElementById('august-finds-view'),
+      sepDec: document.getElementById('sep-dec-view'),
+    };
+
+    const augustDaysData = {
+      '0807': {
+        kicker: '✦ 2026 / 08 / 07',
+        title: '8/7 抵達札幌',
+        photos: [
+          { src: 'IMG_0125.jpg', caption: '北海道廳舊本廳舍（紅磚廳舍）' },
+          { src: 'IMG_0128.jpg', caption: '札幌電視塔' },
+          { src: 'IMG_0135.jpg', caption: 'Nikka 啤酒老爺爺地標（薄野）' },
+        ],
+        desc: '抵達札幌的第一天，走過紅磚廳舍、電視塔和薄野的經典地標。',
+      },
+      '0808': {
+        kicker: '✦ 2026 / 08 / 08',
+        title: '8/8 玩小樽',
+        photos: [
+          { src: 'IMG_0161.jpg', caption: '午餐壽司' },
+          { src: 'IMG_0190.jpg', caption: '史奴比頭哈密瓜燒' },
+          { src: 'IMG_0192.jpg', caption: '下午家人累了去咖啡廳休息 我跑去到處閒晃還去miffy店。最氣的是皮克敏裡有隻冰皮搬了米飛店明信片回來卻大頭 看不到半點' },
+          { src: 'IMG_0208.jpg', caption: 'Letao下午茶' },
+          { src: 'IMG_0223.jpg', caption: '好吃的牛排咖哩飯' },
+          { src: 'IMG_0235.jpg', caption: '回程路上沿途的海' },
+        ],
+        desc: '下午家人累了去咖啡廳休息，我跑去到處閒晃還去 miffy 店。最氣的是皮克敏裡有隻冰皮搬了米飛店明信片回來卻大頭，看不到半點。',
+      },
+      '0809': {
+        kicker: '✦ 2026 / 08 / 09–10',
+        title: '8/9-10 美瑛富良野',
+        photos: [
+          { src: 'IMG_0258.jpg', caption: '我跟我妹去nikka隔壁的咖啡廳吃早餐 宇宙無敵好吃 此生目前吃過最好吃的生吐司跟培根' },
+          { src: 'IMG_0266.jpg', caption: '舒芙蕾也超好吃' },
+          { src: 'IMG_0273.jpg', caption: '布丁也超好吃' },
+          { src: 'IMG_0759.jpg', caption: '去牧場吃牛排 超好吃 不過等了一陣子' },
+          { src: 'IMG_0755.jpg', caption: '等的時候去農場玩 入園要貼貼紙 還有提供鞋子踩沙子消毒' },
+          { src: 'IMG_0752.jpg', caption: '等的時候去農場玩' },
+          { src: 'IMG_0747.jpg', caption: '等的時候去農場玩' },
+          { src: 'IMG_0563.jpg', caption: '飯店宵夜' },
+          { src: 'IMG_0564.jpg', caption: '飯店有個人湯屋 但你要看有沒有空位 可以從電視上看' },
+          { src: 'IMG_0589.jpg', caption: '薰衣草哈密瓜冰淇淋' },
+          { src: 'IMG_0599.jpg', caption: '花田喔耶' },
+          { src: 'IMG_0879.jpg', caption: '花田喔耶' },
+          { src: 'IMG_0849.jpg', caption: '花田喔耶' },
+          { src: 'IMG_0800.jpg', caption: '花田喔耶' },
+          { src: 'IMG_0651.jpg', caption: '沒訊號的青池 由此可知在皮克敏社團發青池打菇邀請的有很大機率是飛人' },
+          { src: 'IMG_0666.jpg', caption: '在青池抽吊飾 我抽到隱藏版大家的屁屁' },
+          { src: 'IMG_0668.jpg', caption: '青池口味的冰淇淋' },
+        ],
+        desc: '我跟我妹去nikka隔壁的咖啡廳吃早餐，宇宙無敵好吃，此生目前吃過最好吃的生吐司跟培根，布丁和舒芙蕾也超好吃。去牧場吃牛排超好吃，不過等了一陣子，等的時候去農場玩，入園要貼貼紙，還有提供鞋子踩沙子消毒。',
+      },
+      '0811': {
+        kicker: '✦ 2026 / 08 / 11–12',
+        title: '8/11-12 玩札幌',
+        photos: [
+          { src: 'IMG_0764.jpg', caption: '超級爆炸好吃的霜淇淋，難怪都第一名' },
+          { src: 'IMG_0737.jpg', caption: '諏訪神社的御守' },
+        ],
+        desc: '後面兩天基本上在血拼，而且照片在相機都還沒轉出來。',
+      },
+    };
+
+    function openAugustDay(dayKey) {
+      const data = augustDaysData[dayKey];
+      if (!data) return;
+      document.getElementById('august-day-kicker').textContent = data.kicker;
+      document.getElementById('august-day-title').textContent = data.title;
+      const photosContainer = document.getElementById('august-day-photos');
+      if (data.photos && data.photos.length > 0) {
+        const colClass = data.photos.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3';
+        photosContainer.className = `grid grid-cols-1 ${colClass} gap-4`;
+        photosContainer.innerHTML = data.photos.map((p) => `
+          <button type="button" onclick="openLightbox('${p.src}', '${p.caption}')" class="aspect-[4/3] rounded overflow-hidden bg-parchmentSoft border border-gold/40">
+            <img src="${p.src}" alt="${p.caption}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+          </button>
+        `).join('');
+      } else {
+        photosContainer.className = 'grid grid-cols-1 gap-4';
+        photosContainer.innerHTML = `
+          <div class="aspect-[16/9] w-full rounded-lg bg-parchmentSoft border border-dashed border-gold/65 flex flex-col items-center justify-center text-inkMuted text-xs">
+            <span class="text-gold text-lg mb-1">✦</span>
+            <span>預留 ${data.title} 照片位置</span>
+          </div>
+        `;
+      }
+      openMonthView('augustDay');
+    }
+
+    // ---------- 8月 一路上的奇怪發現（14 張） ----------
+    const augustFindsData = [
+      { src: 'IMG_0132.jpg', caption: '這招牌好好笑' },
+      { src: 'IMG_0129.jpg', caption: '眼科問你有沒有看到' },
+      { src: 'IMG_0154.jpg', caption: '動物森友會的合作車欸' },
+      { src: 'IMG_0157.jpg', caption: '小樽魚市場，好大的魚' },
+      { src: 'IMG_0179.jpg', caption: '這是店家門口放鹽的嗎' },
+      { src: 'IMG_0281.jpg', caption: '其實我跟我妹一路上都在玩尋找大谷翔平的遊戲，最後我贏了，忘記比數多少但應該有找到快二十個大谷翔平，東京感覺會比較好玩' },
+      { src: 'IMG_0551.jpg', caption: '颱風你不要過來啊啊' },
+      { src: 'IMG_0683.jpg', caption: '有環島(?)中的人欸' },
+      { src: 'IMG_0646.jpg', caption: '還記得我說牛排好吃農場入園會貼貼紙嗎？貼紙在隔一大段距離的青池出現了' },
+      { src: 'IMG_0552.jpg', caption: '計程車上竟然是雪人' },
+      { src: 'IMG_0554.jpg', caption: '又找到你了 +1分' },
+      { src: 'IMG_0888.jpg', caption: '我妹包包上的咪咪吉' },
+      { src: 'IMG_0744.jpg', caption: '台灣小籠包' },
+      { src: 'IMG_0742.jpg', caption: '???' },
+    ];
+
+    function renderAugustFinds() {
+      const container = document.getElementById('august-finds-grid');
+      if (!container) return;
+      container.innerHTML = augustFindsData.map((item) => `
+        <button type="button" onclick="openLightbox('${item.src}', '${item.caption}')" class="parchment-card rounded-xl p-5 text-left group hover:-translate-y-0.5 transition-transform">
+          <div class="aspect-[4/3] w-full rounded-lg bg-parchmentSoft border border-gold/40 overflow-hidden mb-4">
+            <img src="${item.src}" alt="${item.caption}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <p class="text-sm text-inkMuted leading-relaxed text-center">${item.caption}</p>
+        </button>
+      `).join('');
+    }
+
+    // ---------- 攝影精選（27 張，零文字說明，已排除 IMG_5777.jpg） ----------
+    const photoSelects = [
+      // 第一批（10 張）
+      'IMG_4864.jpg', 'IMG_0407.jpg', 'IMG_0367.jpg', 'IMG_0181.jpg', 'IMG_0143.jpg',
+      'IMG_0137.jpg', 'IMG_0095.jpg', 'IMG_0053.jpg', 'IMG_0033.jpg', 'IMG_0023.jpg',
+      // 第二批（10 張）
+      'IMG_5701.jpg', 'IMG_5676.jpg', 'IMG_5659.jpg', 'IMG_5608.jpg', 'IMG_5557.jpg',
+      'IMG_5544.jpg', 'IMG_5541.jpg', 'IMG_5506.jpg', 'IMG_5453.jpg', 'IMG_5378.jpg',
+      // 第三批（7 張）
+      'R0002264.jpg', 'R0002242.jpg', 'R0002194.jpg', 'R0002190.jpg', 'R0002154.jpg',
+      'R0002143.jpg', 'IMG_5772.jpg',
+    ];
+
+    function renderPhotoSelects() {
+      const container = document.getElementById('photo-selects-grid');
+      if (!container) return;
+      container.innerHTML = photoSelects.map((src) => `
+        <button type="button" onclick="openLightbox('${src}', '')" class="parchment-card rounded-lg p-2.5 group hover:-translate-y-1 transition-transform">
+          <div class="aspect-[4/3] w-full rounded overflow-hidden bg-parchmentSoft">
+            <img src="${src}" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function openMonthView(monthKey) {
+      mainView.classList.add('hidden');
+      Object.values(monthViews).forEach((el) => {
+        if (el) el.classList.add('hidden');
+      });
+      if (monthViews[monthKey]) {
+        monthViews[monthKey].classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (monthKey === 'may') {
+        setTimeout(setupMayRevealObserver, 100);
+      }
+    }
+
+    function navigateToHome(sectionId) {
+      Object.values(monthViews).forEach((el) => {
+        if (el) el.classList.add('hidden');
+      });
+      mainView.classList.remove('hidden');
+      if (sectionId === 'top') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const target = document.getElementById(sectionId);
+        if (target) {
+          setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 30);
+        }
+      }
+    }
+
+    function toggleAccordion(btn) {
+      const content = btn.nextElementSibling;
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!isExpanded));
+      if (content) {
+        content.classList.toggle('hidden', isExpanded);
+      }
+    }
+
+    // ---------- 5月延遲顯示彩蛋與互動問答 ----------
+    let mayRevealed = false;
+    let mayRevealTimer = null;
+    let mayObserver = null;
+
+    function revealMayQuiz() {
+      if (mayRevealed) return;
+      mayRevealed = true;
+      if (mayRevealTimer) clearTimeout(mayRevealTimer);
+      if (mayObserver) mayObserver.disconnect();
+
+      const trigger = document.getElementById('may-reveal-trigger');
+      const quizSection = document.getElementById('may-secret-quiz');
+      if (trigger) trigger.classList.add('hidden');
+      if (quizSection) {
+        quizSection.classList.remove('hidden');
+        quizSection.classList.add('fade-in-up');
+      }
+    }
+
+    function setupMayRevealObserver() {
+      if (mayRevealed) return;
+      const trigger = document.getElementById('may-reveal-trigger');
+      if (!trigger || !('IntersectionObserver' in window)) return;
+
+      if (mayObserver) mayObserver.disconnect();
+      mayObserver = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting) && !mayRevealed) {
+          mayRevealTimer = setTimeout(revealMayQuiz, 1500);
+          mayObserver.disconnect();
+        }
+      }, { threshold: 0.2 });
+
+      mayObserver.observe(trigger);
+    }
+
+    document.getElementById('may-reveal-now-btn').addEventListener('click', revealMayQuiz);
+
+    function checkMayChoice(groupId, btn, isCorrect, msgId, correctText, wrongText) {
+      const group = document.getElementById(groupId);
+      const msg = document.getElementById(msgId);
+      if (group) {
+        group.querySelectorAll('button').forEach((b) => {
+          b.classList.remove('bg-gold', 'text-midnight', 'opacity-60');
+        });
+      }
+      if (isCorrect) {
+        btn.classList.add('bg-gold', 'text-midnight');
+        msg.textContent = correctText;
+        msg.className = 'text-sm text-gold font-medium mt-3 min-h-[1.25rem]';
+      } else {
+        btn.classList.add('opacity-60');
+        msg.textContent = wrongText;
+        msg.className = 'text-sm text-inkMuted mt-3 min-h-[1.25rem]';
+      }
+    }
+
+    function checkMayQ2() {
+      const val = document.getElementById('may-q2-input').value.trim();
+      const msg = document.getElementById('may-q2-msg');
+      if (val === '2') {
+        msg.textContent = '答對了！正解就是 2 次 ✦';
+        msg.className = 'text-sm text-gold font-medium mt-3 min-h-[1.25rem]';
+      } else if (val === '') {
+        msg.textContent = '先輸入一個數字再按確定喔。';
+        msg.className = 'text-sm text-inkMuted mt-3 min-h-[1.25rem]';
+      } else {
+        msg.textContent = '不是這個數字，再猜猜看！';
+        msg.className = 'text-sm text-inkMuted mt-3 min-h-[1.25rem]';
+      }
+    }
+
+    function checkMayQ3() {
+      const val = document.getElementById('may-q3-input').value.trim();
+      const msg = document.getElementById('may-q3-msg');
+      if (val.includes('棉花糖')) {
+        msg.textContent = '答對了！就是棉花糖 ✦';
+        msg.className = 'text-sm text-gold font-medium mt-3 min-h-[1.25rem]';
+      } else if (val === '') {
+        msg.textContent = '先輸入答案再按確定喔。';
+        msg.className = 'text-sm text-inkMuted mt-3 min-h-[1.25rem]';
+      } else {
+        msg.textContent = '不是喔，再猜猜看是什麼軟軟的東西！';
+        msg.className = 'text-sm text-inkMuted mt-3 min-h-[1.25rem]';
+      }
+    }
+
+    function submitMayQ4() {
+      const msg = document.getElementById('may-q4-msg');
+      msg.textContent = '正確答案我也不知道嗚嗚嗚嗚';
+      msg.className = 'text-sm text-gold font-medium mt-3 min-h-[1.25rem]';
+    }
+
+    // ---------- 3月橫向滑動字卡（已補入 06 滑板狗狗 IMG_5777.jpg） ----------
+    const marchCards = [
+      { num: '01', title: '很推薦的巧克力!', caption: '哈利波特車票巧克力', img: 'IMG_5540.jpg' },
+      { num: '02', title: '在國圖看到我想看的書', caption: '六月買了現在還沒看完的永恆之王', img: 'IMG_5578.jpg' },
+      { num: '03', title: '朋友家的貓', caption: '他跑到袋子裡了', img: 'IMG_5485.jpg' },
+      { num: '04', title: '愛娜娜在捷運站打廣告!', caption: '捷運站愛娜娜', img: 'IMG_5871.jpg' },
+      { num: '05', title: '愛娜娜在機場打廣告!', caption: '機場愛娜娜', img: 'IMG_5901.jpg' },
+      { num: '06', title: '滑板狗狗', caption: '滑板狗狗', img: 'IMG_5777.jpg' },
+    ];
+
+    const marchCarousel = document.getElementById('march-carousel');
+    const marchFocusModal = document.getElementById('march-focus-modal');
+    const marchFlipWrapper = document.getElementById('march-flip-wrapper');
+    const focusCardNum = document.getElementById('focus-card-num');
+    const focusCardTitle = document.getElementById('focus-card-title');
+    const focusCardBackTitle = document.getElementById('focus-card-back-title');
+    const focusCardCaption = document.getElementById('focus-card-caption');
+    const focusCardImg = document.getElementById('focus-card-img');
+
+    function renderMarchCarousel() {
+      if (!marchCarousel) return;
+      marchCarousel.innerHTML = '';
+      marchCards.forEach((item, index) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'parchment-card snap-center shrink-0 w-[230px] sm:w-[260px] h-[310px] sm:h-[340px] rounded-xl p-6 flex flex-col items-center justify-center text-center hover:-translate-y-1 transition-transform';
+        card.innerHTML = `
+          <span class="text-gold text-xs mb-3">✦</span>
+          <span class="text-[11px] text-inkMuted tracking-[0.2em] mb-2">${item.num}</span>
+          <h3 class="font-serif text-xl font-semibold text-ink leading-snug mb-4">${item.title}</h3>
+          <span class="text-[11px] text-inkMuted/75 border border-gold/50 rounded-full px-3 py-1">點擊放大</span>
+        `;
+        card.addEventListener('click', () => openMarchFocus(index));
+        marchCarousel.appendChild(card);
+      });
+    }
+
+    function scrollMarchCarousel(direction) {
+      if (!marchCarousel) return;
+      marchCarousel.scrollBy({ left: direction * 280, behavior: 'smooth' });
+    }
+
+    function openMarchFocus(index) {
+      const item = marchCards[index];
+      if (!item) return;
+      focusCardNum.textContent = item.num;
+      focusCardTitle.textContent = item.title;
+      focusCardBackTitle.textContent = item.title;
+      focusCardCaption.textContent = item.caption;
+      focusCardImg.src = item.img;
+      focusCardImg.alt = item.caption;
+      marchFlipWrapper.classList.remove('is-flipped');
+      marchFocusModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function toggleMarchFlip(event) {
+      event.stopPropagation();
+      marchFlipWrapper.classList.toggle('is-flipped');
+    }
+
+    function closeMarchFocus(event) {
+      if (event && event.target !== marchFocusModal) return;
+      marchFocusModal.classList.add('hidden');
+      marchFlipWrapper.classList.remove('is-flipped');
+      document.body.style.overflow = '';
+    }
+
+    // ---------- 1月 Color Hunt 翻卡配對遊戲 ----------
+    const cardData = [
+      { pairId: 'A', label: '阿儀', type: 'person' },
+      { pairId: 'A', label: '藍色', type: 'color', color: '#2b6cb0' },
+      { pairId: 'B', label: '我', type: 'person' },
+      { pairId: 'B', label: '藍綠色', type: 'color', color: '#38b2ac' },
+      { pairId: 'C', label: '牙牙', type: 'person' },
+      { pairId: 'C', label: '紅色', type: 'color', color: '#c53030' },
+    ];
+
+    let flippedCards = [];
+    let matchedPairs = 0;
+    let lockBoard = false;
+
+    const memoryGrid = document.getElementById('memory-grid');
+    const matchCountEl = document.getElementById('match-count');
+    const gameStatusEl = document.getElementById('game-status');
+    const januaryGallery = document.getElementById('january-gallery');
+    const peekBtn = document.getElementById('peek-btn');
+
+    function shuffle(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function unlockGallery(message) {
+      if (message) {
+        gameStatusEl.textContent = message;
+        gameStatusEl.className = 'text-sm text-gold font-medium min-h-[1.5rem]';
+      }
+      if (januaryGallery.classList.contains('hidden')) {
+        januaryGallery.classList.remove('hidden');
+        januaryGallery.classList.add('fade-in-up');
+      }
+      peekBtn.classList.add('hidden');
+    }
+
+    function initMemoryGame() {
+      flippedCards = [];
+      matchedPairs = 0;
+      lockBoard = false;
+      matchCountEl.textContent = '0';
+      gameStatusEl.textContent = '';
+      gameStatusEl.className = 'text-sm text-inkMuted min-h-[1.5rem]';
+      januaryGallery.classList.add('hidden');
+      januaryGallery.classList.remove('fade-in-up');
+      peekBtn.classList.remove('hidden');
+
+      memoryGrid.innerHTML = '';
+      const deck = shuffle(cardData);
+
+      deck.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'memory-card aspect-[4/3] w-full';
+        card.dataset.pairId = item.pairId;
+
+        const frontContent = item.type === 'color'
+          ? `
+            <span class="w-10 h-10 rounded-full border border-ink/15 shadow-sm mb-2" style="background-color: ${item.color};"></span>
+            <span class="font-serif text-lg font-semibold text-ink">${item.label}</span>
+          `
+          : `
+            <span class="text-gold text-xs mb-1">✦</span>
+            <span class="font-serif text-xl sm:text-2xl font-semibold text-ink">${item.label}</span>
+          `;
+
+        card.innerHTML = `
+          <div class="memory-card-inner">
+            <div class="memory-face memory-back">
+              <span class="text-gold text-2xl select-none">✦</span>
+            </div>
+            <div class="memory-face memory-front">
+              ${frontContent}
+            </div>
+          </div>
+        `;
+
+        card.addEventListener('click', () => handleCardFlip(card));
+        memoryGrid.appendChild(card);
+      });
+    }
+
+    function handleCardFlip(card) {
+      if (lockBoard) return;
+      if (card.classList.contains('is-flipped') || card.classList.contains('is-matched')) return;
+
+      card.classList.add('is-flipped');
+      flippedCards.push(card);
+
+      if (flippedCards.length === 2) {
+        lockBoard = true;
+        const [first, second] = flippedCards;
+        const isMatch = first.dataset.pairId === second.dataset.pairId;
+
+        if (isMatch) {
+          first.classList.add('is-matched');
+          second.classList.add('is-matched');
+          matchedPairs += 1;
+          matchCountEl.textContent = String(matchedPairs);
+          flippedCards = [];
+          lockBoard = false;
+
+          if (matchedPairs === 3) {
+            setTimeout(() => {
+              unlockGallery('全部配對成功！往下滑看看當時拍的照片 ✦');
+            }, 350);
+          } else {
+            gameStatusEl.textContent = '配對成功！繼續找下一組。';
+          }
+        } else {
+          gameStatusEl.textContent = '這組不是喔，再試試看。';
+          setTimeout(() => {
+            first.classList.remove('is-flipped');
+            second.classList.remove('is-flipped');
+            flippedCards = [];
+            lockBoard = false;
+          }, 800);
+        }
+      }
+    }
+
+    document.getElementById('shuffle-btn').addEventListener('click', initMemoryGame);
+    peekBtn.addEventListener('click', () => {
+      unlockGallery('已直接展開照片回顧 ✦');
+    });
+
+    // ---------- 燈箱檢視 ----------
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    function openLightbox(src, caption) {
+      lightboxImg.src = src;
+      lightboxImg.alt = caption || '';
+      lightboxCaption.textContent = caption || '';
+      lightboxCaption.classList.toggle('hidden', !caption);
+      lightbox.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox(event) {
+      if (event && event.target !== lightbox) return;
+      lightbox.classList.add('hidden');
+      lightboxImg.src = '';
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!lightbox.classList.contains('hidden')) closeLightbox();
+        if (!marchFocusModal.classList.contains('hidden')) closeMarchFocus();
+      }
+    });
+
+    // 初始化
+    renderMarchCarousel();
+    renderAugustFinds();
+    renderPhotoSelects();
+    initMemoryGame();
+  </script>
+</body>
+</html>
